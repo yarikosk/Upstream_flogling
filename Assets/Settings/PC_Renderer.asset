@@ -15,7 +15,7 @@ MonoBehaviour:
   m_Active: 1
   settings:
     material: {fileID: 2100000, guid: ad0a7fc2d1190ff46985f49b15861c82, type: 2}
-    renderPass: 400
+    renderPass: 1000
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
