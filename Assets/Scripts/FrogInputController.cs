@@ -1,16 +1,27 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class FrogInputController : MonoBehaviour
 {
-    [SerializeField] private float _jumpRadius = 2f;
     [SerializeField] private Texture2D _pullCursor;
+    [SerializeField] private LineRenderer _jumpArrow;
+    [SerializeField] private float _jumpArrowHeight;
+    [SerializeField] private int _positionsCount = 10;
+
+    [SerializeField] private float _jumpMaxRadius = 10f;
+    [SerializeField] private float _jumpMinRadius = 1f;
 
     private Vector3 _jumpVector;
     private bool _isPulling = false;
 
     public Action<Vector3> OnJumpInput;
 
+    private void Start()
+    {
+        _jumpArrow.enabled = false;
+    }
     void Update()
     {
         if (_isPulling) {
@@ -20,8 +31,9 @@ public class FrogInputController : MonoBehaviour
         
             if(Input.GetMouseButtonUp(0)) {
                 _isPulling = false;
+                _jumpArrow.enabled = false;
                 OnJumpInput?.Invoke(_jumpVector);
-                Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+                UnityEngine.Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
             }
         }
     }
@@ -29,15 +41,16 @@ public class FrogInputController : MonoBehaviour
     private void OnMouseDown()
     {
         _isPulling = true;
+        _jumpArrow.enabled = true;
     }
     private void OnMouseEnter()
     {
-        Cursor.SetCursor(_pullCursor, Vector2.zero, CursorMode.Auto);
+        UnityEngine.Cursor.SetCursor(_pullCursor, Vector2.zero, CursorMode.Auto);
     }
     private void OnMouseExit()
     {
         if (!_isPulling) {
-            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            UnityEngine.Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         }
     }
 
@@ -46,15 +59,29 @@ public class FrogInputController : MonoBehaviour
         Plane groundPlane = new Plane(Vector3.up, transform.position);
         if (groundPlane.Raycast(ray, out float enter)) {
             Vector3 jumpVector = (ray.GetPoint(enter) - transform.position);
-            if (jumpVector.magnitude > _jumpRadius) { 
-                jumpVector = jumpVector.normalized * _jumpRadius;
+            jumpVector += (jumpVector.normalized * _jumpMinRadius);
+            if (jumpVector.magnitude > _jumpMaxRadius)
+            {
+                jumpVector = jumpVector.normalized * _jumpMaxRadius;
             }
             return jumpVector;
         }
         return Vector3.zero;
     }
 
-    private void ShowVectorJump(Vector3 jumpVector) { 
-    
+    private void ShowVectorJump(Vector3 jumpVector) {
+        _jumpArrow.positionCount = _positionsCount;
+        for(int i=0; i<_positionsCount; i++)
+        {
+            _jumpArrow.SetPosition(i, CalculateParabolicPoint(Vector3.zero, jumpVector, _jumpArrowHeight, i/(float)_positionsCount));
+        }
+    }
+
+    Vector3 CalculateParabolicPoint(Vector3 start, Vector3 end, float height, float t)
+    {
+        Vector3 linearPoint = Vector3.Lerp(start, end, t);
+        float parabolicFactor = 4 * t * (1 - t);
+        linearPoint.y += height * parabolicFactor;
+        return linearPoint;
     }
 }

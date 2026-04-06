@@ -3,8 +3,6 @@ using UnityEngine;
 public class FrogMovementController : MonoBehaviour
 {
     [SerializeField] private float _jumpSpeed;
-    [SerializeField] private float _jumpMaxRadius;
-    [SerializeField] private float _jumpMinRadius;
 
     private FrogInputController _frogInputController;
 
