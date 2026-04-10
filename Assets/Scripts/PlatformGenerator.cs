@@ -7,27 +7,33 @@ public class PlatformGenerator : MonoBehaviour
     public GameObject[] splines;
     public GameObject platform;
     private SplineAnimate splineAnimate;
+    private float timer;
+    public float maxSpawnTime;
+    public float minSpawnTime;
+    private float spawnTime;
 
     void Start()
     {
+        spawnTime = Random.Range(minSpawnTime, maxSpawnTime);
         splines = GameObject.FindGameObjectsWithTag("RiverPath");
-        Instantiate(platform);
         splineAnimate = platform.GetComponent<SplineAnimate>();
-        int rand = Random.Range(0, splines.Length);
-        splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
-        splineAnimate.AnimationMethod = SplineAnimate.Method.Speed;
         splineAnimate.MaxSpeed = 30;
-        //Debug.Log(rand);
-        Debug.Log(splineAnimate.Container);
-        splineAnimate.Play();
     }
     // Update is called once per frame
     void Update()
     {
-        /*
-        int rand = Random.Range(0, splines.Length);
-        splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
-        splineAnimate.Duration = 10f;
-        */
+        timer += Time.deltaTime;
+        if (timer >= spawnTime)
+        {
+            int rand = Random.Range(0, splines.Length);
+            
+            spawnTime = Random.Range(minSpawnTime, maxSpawnTime);
+            splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
+            timer = 0;
+            platform.gameObject.transform.rotation = Quaternion.Euler(0, Random.Range(0,360), 0);
+            Instantiate(platform);
+        }
+        
+        
     }
 }
