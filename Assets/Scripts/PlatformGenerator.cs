@@ -12,13 +12,13 @@ public class PlatformGenerator : MonoBehaviour
     {
         splines = GameObject.FindGameObjectsWithTag("RiverPath");
         Instantiate(platform);
-        splineAnimate = platform.AddComponent<SplineAnimate>();
-
+        splineAnimate = platform.GetComponent<SplineAnimate>();
         int rand = Random.Range(0, splines.Length);
         splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
-        splineAnimate.Duration = 10f;
-        Debug.Log(rand);
-        Debug.Log(splines[rand]);
+        splineAnimate.AnimationMethod = SplineAnimate.Method.Speed;
+        splineAnimate.MaxSpeed = 30;
+        //Debug.Log(rand);
+        Debug.Log(splineAnimate.Container);
         splineAnimate.Play();
     }
     // Update is called once per frame
