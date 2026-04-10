@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 8827132877791713539}
   - component: {fileID: 1063843949718904464}
   - component: {fileID: 6880648391808143033}
+  - component: {fileID: 6659575346355236722}
   m_Layer: 0
   m_Name: Lilypad
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4046328822152510467}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.1993679, z: 0, w: -0.97992474}
+  m_LocalRotation: {x: 0, y: 0.6755902, z: 0, w: 0.7372774}
   m_LocalPosition: {x: 156.34059, y: 9.400003, z: 3.1983948}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -69,6 +70,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbe501ace959d2048a36caad8b8c81ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOnEnd
+--- !u!65 &6659575346355236722
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4046328822152510467}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 0.5, z: 5}
+  m_Center: {x: 0, y: 2, z: 0}
 --- !u!1001 &1961113748411761555
 PrefabInstance:
   m_ObjectHideFlags: 0

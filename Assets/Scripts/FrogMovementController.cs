@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class FrogMovementController : MonoBehaviour
 {
@@ -9,9 +10,13 @@ public class FrogMovementController : MonoBehaviour
     private CharacterController _controller;
 
     private bool _isJumping;
+    private bool _inPlatform;
+
     private Vector3 _startPosition;
     private Vector3 _targetPosition;
     private float _jumpProgress;
+
+    private GameObject _currentPlatform =null;
 
     void Awake()
     {
@@ -22,31 +27,62 @@ public class FrogMovementController : MonoBehaviour
 
     void Update()
     {
-        if (_isJumping) {
-            _jumpProgress += Time.deltaTime / _jumpDuration;
-            if (_jumpProgress >= 1)
-            {
-                _controller.Move(_targetPosition - transform.position);
-                _isJumping = false;
-                return;
-            }
-
-            // Ћинейна€ интерпол€ци€ между начальной и конечной точкой (без высоты)
-            Vector3 newPosition = Vector3.Lerp(_startPosition, _targetPosition, _jumpProgress);
-            // ѕараболическа€ крива€ дл€ высоты
-            newPosition.y += 4 * _maxJumpHeight * _jumpProgress * (1 - _jumpProgress);
-          
-            Vector3 moveDelta = newPosition - transform.position;
-            _controller.Move(moveDelta);
+        if (_isJumping)
+        {
+            JumpUpdate();
+        }
+        else if (_inPlatform)
+        {
+            FollowPlatformUpdate();
+        }
+        else{ 
+            
         }
     }
 
     private void Jump(Vector3 inputVector) {
         _isJumping = true;
+        _inPlatform = false;
+        _currentPlatform = null;
         _startPosition = transform.position;
         _targetPosition = transform.position + inputVector;
         _jumpProgress = 0;
-        //»справить управление, сделав независимым от родительского поворота
         transform.rotation = Quaternion.LookRotation(inputVector);
+    }
+
+    private void JumpUpdate() {
+        _jumpProgress += Time.deltaTime / _jumpDuration;
+        if (_jumpProgress >= 1)
+        {
+            _controller.Move(_targetPosition - transform.position);
+            _isJumping = false;
+            return;
+        }
+
+        // Ћинейна€ интерпол€ци€ между начальной и конечной точкой (без высоты)
+        Vector3 newPosition = Vector3.Lerp(_startPosition, _targetPosition, _jumpProgress);
+        // ѕараболическа€ крива€ дл€ высоты
+        newPosition.y += 4 * _maxJumpHeight * _jumpProgress * (1 - _jumpProgress);
+
+        Vector3 moveDelta = newPosition - transform.position;
+        _controller.Move(moveDelta);
+    }
+
+    private void FollowPlatformUpdate() {
+        _targetPosition = _currentPlatform.transform.position;
+        Vector3 moveDelta = _targetPosition - _startPosition;
+        _controller.Move(moveDelta);
+        _startPosition = _targetPosition;
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.collider.CompareTag("Platform"))
+        {
+            _currentPlatform = hit.collider.gameObject;
+            _startPosition = _currentPlatform.transform.position;
+            _inPlatform = true;
+        }
+
     }
 }

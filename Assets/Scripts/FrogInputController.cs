@@ -70,7 +70,6 @@ public class FrogInputController : MonoBehaviour
 
     private void ShowVectorJump(Vector3 jumpVector) {
         _jumpArrow.positionCount = _positionsCount;
-        //_jumpArrow.transform.localRotation = Quaternion.identity;
         for (int i=0; i<_positionsCount; i++)
         {
             Vector3 point = CalculateParabolicPoint(transform.position, transform.position-jumpVector, _jumpArrowHeight, i / (float)_positionsCount);
