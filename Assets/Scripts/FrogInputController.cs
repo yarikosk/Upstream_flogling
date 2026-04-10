@@ -15,6 +15,7 @@ public class FrogInputController : MonoBehaviour
 
     private Vector3 _jumpVector;
     private bool _isPulling = false;
+    public bool canJump = true;
 
     public Action<Vector3> OnJumpInput;
 
@@ -30,6 +31,7 @@ public class FrogInputController : MonoBehaviour
         
             if(Input.GetMouseButtonUp(0)) {
                 _isPulling = false;
+                canJump = false;
                 _jumpArrow.enabled = false;
                 OnJumpInput?.Invoke(-1*_jumpVector);
                 UnityEngine.Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
@@ -39,12 +41,17 @@ public class FrogInputController : MonoBehaviour
 
     private void OnMouseDown()
     {
-        _isPulling = true;
-        _jumpArrow.enabled = true;
+        if (canJump)
+        {
+            _isPulling = true;
+            _jumpArrow.enabled = true;
+        }
     }
     private void OnMouseEnter()
     {
-        UnityEngine.Cursor.SetCursor(_pullCursor, Vector2.zero, CursorMode.Auto);
+        if (canJump) {
+            UnityEngine.Cursor.SetCursor(_pullCursor, Vector2.zero, CursorMode.Auto);
+        }
     }
     private void OnMouseExit()
     {

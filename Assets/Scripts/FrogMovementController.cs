@@ -82,6 +82,7 @@ public class FrogMovementController : MonoBehaviour
             _currentPlatform = hit.collider.gameObject;
             _startPosition = _currentPlatform.transform.position;
             _inPlatform = true;
+            _frogInputController.canJump = true;
         }
 
     }
