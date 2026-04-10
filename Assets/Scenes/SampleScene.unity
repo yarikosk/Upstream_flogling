@@ -1549,6 +1549,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 803859749690209308, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: _jumpMaxRadius
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 803859749690209308, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: _jumpMinRadius
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 803859749690209308, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: _jumpArrowHeight
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3273082899653729263, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3273082899653729263, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3273082899653729263, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3938149027963022192, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_Height
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3938149027963022192, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_Radius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6323136029576809697, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: m_UseWorldSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6343909915939420484, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+      propertyPath: _maxJumpHeight
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7337264969435388364, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
       propertyPath: m_LocalPosition.x
       value: 141.8

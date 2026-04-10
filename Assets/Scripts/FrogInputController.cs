@@ -27,7 +27,6 @@ public class FrogInputController : MonoBehaviour
         if (_isPulling) {
             _jumpVector = GetJumpVector();
             ShowVectorJump(_jumpVector);
-            Debug.Log(_jumpVector);
         
             if(Input.GetMouseButtonUp(0)) {
                 _isPulling = false;
@@ -71,17 +70,18 @@ public class FrogInputController : MonoBehaviour
 
     private void ShowVectorJump(Vector3 jumpVector) {
         _jumpArrow.positionCount = _positionsCount;
-        for(int i=0; i<_positionsCount; i++)
+        //_jumpArrow.transform.localRotation = Quaternion.identity;
+        for (int i=0; i<_positionsCount; i++)
         {
-            _jumpArrow.SetPosition(i, CalculateParabolicPoint(Vector3.zero, jumpVector, _jumpArrowHeight, i/(float)_positionsCount));
+            Vector3 point = CalculateParabolicPoint(transform.position, transform.position-jumpVector, _jumpArrowHeight, i / (float)_positionsCount);
+            _jumpArrow.SetPosition(i, point);
         }
     }
 
     Vector3 CalculateParabolicPoint(Vector3 start, Vector3 end, float height, float t)
     {
         Vector3 linearPoint = Vector3.Lerp(start, end, t);
-        float parabolicFactor = 4 * t * (1 - t);
-        linearPoint.y += height * parabolicFactor;
+        linearPoint.y += height * 4 * t * (1 - t);
         return linearPoint;
     }
 }

@@ -26,7 +26,7 @@ public class FrogMovementController : MonoBehaviour
             _jumpProgress += Time.deltaTime / _jumpDuration;
             if (_jumpProgress >= 1)
             {
-                transform.position = _targetPosition;
+                _controller.Move(_targetPosition - transform.position);
                 _isJumping = false;
                 return;
             }
@@ -47,6 +47,6 @@ public class FrogMovementController : MonoBehaviour
         _targetPosition = transform.position + inputVector;
         _jumpProgress = 0;
         //Исправить управление, сделав независимым от родительского поворота
-        //transform.rotation = Quaternion.LookRotation(inputVector);
+        transform.rotation = Quaternion.LookRotation(inputVector);
     }
 }
