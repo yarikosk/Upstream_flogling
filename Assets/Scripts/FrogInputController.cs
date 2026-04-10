@@ -32,7 +32,7 @@ public class FrogInputController : MonoBehaviour
             if(Input.GetMouseButtonUp(0)) {
                 _isPulling = false;
                 _jumpArrow.enabled = false;
-                OnJumpInput?.Invoke(_jumpVector);
+                OnJumpInput?.Invoke(-1*_jumpVector);
                 UnityEngine.Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
             }
         }
