@@ -17,7 +17,6 @@ public class PlatformGenerator : MonoBehaviour
         spawnTime = Random.Range(minSpawnTime, maxSpawnTime);
         splines = GameObject.FindGameObjectsWithTag("RiverPath");
         splineAnimate = platform.GetComponent<SplineAnimate>();
-        splineAnimate.MaxSpeed = 30;
     }
     // Update is called once per frame
     void Update()
