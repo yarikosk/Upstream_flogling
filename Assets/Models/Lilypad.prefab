@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4046328822152510467}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.3826835, z: 0, w: -0.9238795}
+  m_LocalRotation: {x: 0, y: 0.12186929, z: 0, w: -0.9925462}
   m_LocalPosition: {x: 156.34059, y: 9.400003, z: 3.1983948}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -51,8 +51,8 @@ MonoBehaviour:
   m_PlayOnAwake: 1
   m_LoopMode: 0
   m_Method: 1
-  m_Duration: 9.934309
-  m_MaxSpeed: 30
+  m_Duration: 29.802927
+  m_MaxSpeed: 10
   m_EasingMode: 0
   m_AlignmentMode: 0
   m_ObjectForwardAxis: 2
