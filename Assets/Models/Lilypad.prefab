@@ -27,7 +27,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4046328822152510467}
   serializedVersion: 2
+<<<<<<< Updated upstream
   m_LocalRotation: {x: 0, y: 0.64944804, z: 0, w: 0.76040596}
+=======
+  m_LocalRotation: {x: 0, y: 0.99691737, z: 0, w: -0.07845906}
+>>>>>>> Stashed changes
   m_LocalPosition: {x: 156.34059, y: 9.400003, z: 3.1983948}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -89,7 +93,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8, y: 0.5, z: 8}
+  m_Size: {x: 10, y: 0.5, z: 8}
   m_Center: {x: 0, y: 2, z: 0}
 --- !u!1001 &1961113748411761555
 PrefabInstance:

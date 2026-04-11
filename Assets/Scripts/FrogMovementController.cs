@@ -11,7 +11,7 @@ public class FrogMovementController : MonoBehaviour
     private CharacterController _controller;
 
     private bool _isJumping;
-    private bool _inPlatform;
+    [SerializeField] private bool _inPlatform;
 
     private Vector3 _startPosition;
     private Vector3 _targetPosition;
@@ -47,6 +47,7 @@ public class FrogMovementController : MonoBehaviour
         _currentPlatform = null;
         _startPosition = transform.position;
         _targetPosition = transform.position + inputVector;
+        _targetPosition.y -= 0.5f;
         _jumpProgress = 0;
         transform.rotation = Quaternion.LookRotation(inputVector);
     }
