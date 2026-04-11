@@ -28,7 +28,8 @@ public class PlatformGenerator : MonoBehaviour
         timer += Time.deltaTime;
         if (timer >= spawnTime)
         {
-            GameObject platf = Instantiate(platform);
+            Vector3 offs = new Vector3(0f, -20f, 0f);
+            GameObject platf = Instantiate(platform, offs, Quaternion.identity);
             splineAnimate = platf.GetComponent<SplineAnimate>();
             int rand = UnityEngine.Random.Range(0, splines.Length);
             spawnTime = UnityEngine.Random.Range(minSpawnTime, maxSpawnTime);
