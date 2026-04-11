@@ -24,5 +24,6 @@ public class CameraMovement : MonoBehaviour
         nearest = (Vector3)nearest;
         float offset = Vector3.Distance(this.transform.position,target.transform.position);
         Debug.Log(offset);
+        if (offset > 65) { }
     }
 }
