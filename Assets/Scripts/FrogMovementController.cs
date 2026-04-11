@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -56,6 +57,10 @@ public class FrogMovementController : MonoBehaviour
         {
             _controller.Move(_targetPosition - transform.position);
             _isJumping = false;
+            if (_inPlatform)
+            {
+                _frogInputController.canJump = true;
+            }
             return;
         }
 
@@ -82,7 +87,7 @@ public class FrogMovementController : MonoBehaviour
             _currentPlatform = hit.collider.gameObject;
             _startPosition = _currentPlatform.transform.position;
             _inPlatform = true;
-            _frogInputController.canJump = true;
+            //_frogInputController.canJump = true;
         }
 
     }
