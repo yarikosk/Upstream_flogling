@@ -22,8 +22,8 @@ public class CameraMovement : MonoBehaviour
         var spline = camSpline.Spline;
         SplineUtility.GetNearestPoint(spline, target.transform.position,out float3 nearest,out float nearestT);
         nearest = (Vector3)nearest;
-        float offset = Vector3.Distance(this.transform.position,target.transform.position);
-        Debug.Log(offset);
-        if (offset > 65) { }
+        float offset = Vector3.Distance(target.transform.position, mainCamera.transform.position);
+
+        //Vector3 cameraPosition = GetPointAtDistanceFromT(spline,nearestT,-_targetDistance);
     }
 }
