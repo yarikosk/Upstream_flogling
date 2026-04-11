@@ -1,29 +1,40 @@
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines;
 
 public class FrogMovementController : MonoBehaviour
 {
+    [Header("Jump settings")]
     [SerializeField] private float _jumpDuration;
     [SerializeField] private float _maxJumpHeight;
+    [SerializeField] private float _speedLastFall;
+    private Vector3 _startPosition;
+    private Vector3 _targetPosition;
+    private float _jumpProgress;
+    private GameObject _currentPlatform = null;
+
+    [Header("Swim settings")]
+    [SerializeField] private float _swimSpeed;
+    [SerializeField] private SplineContainer _splineContainer;
+    private Spline _spline;
+    private Vector3 _splineOffset;
+    private float _currentT;
 
     private FrogInputController _frogInputController;
     private CharacterController _controller;
 
     private bool _isJumping;
-    [SerializeField] private bool _inPlatform;
+    private bool _isSwimming;
+     private bool _inPlatform;
 
-    private Vector3 _startPosition;
-    private Vector3 _targetPosition;
-    private float _jumpProgress;
-
-    private GameObject _currentPlatform =null;
 
     void Awake()
     {
         _controller = GetComponent<CharacterController>();
         _frogInputController = GetComponent<FrogInputController>();
-        _frogInputController.OnJumpInput += Jump;
+        _frogInputController.OnJumpInput += StartJump;
+        _spline = _splineContainer.Spline;
     }
 
     void Update()
@@ -36,18 +47,17 @@ public class FrogMovementController : MonoBehaviour
         {
             FollowPlatformUpdate();
         }
-        else{ 
-            
+        else if (_isSwimming){
+            SwimUpdate();
         }
     }
 
-    private void Jump(Vector3 inputVector) {
+    private void StartJump(Vector3 inputVector) {
         _isJumping = true;
         _inPlatform = false;
         _currentPlatform = null;
         _startPosition = transform.position;
         _targetPosition = transform.position + inputVector;
-        _targetPosition.y -= 0.5f;
         _jumpProgress = 0;
         transform.rotation = Quaternion.LookRotation(inputVector);
     }
@@ -56,20 +66,21 @@ public class FrogMovementController : MonoBehaviour
         _jumpProgress += Time.deltaTime / _jumpDuration;
         if (_jumpProgress >= 1)
         {
+            _targetPosition.y -= _speedLastFall * Time.deltaTime;
             _controller.Move(_targetPosition - transform.position);
-            _isJumping = false;
             if (_inPlatform)
             {
+                _isJumping = false;
                 _frogInputController.canJump = true;
+            }
+            else if (_isSwimming) {
+                _isJumping = false;
             }
             return;
         }
 
-        // Ћинейна€ интерпол€ци€ между начальной и конечной точкой (без высоты)
         Vector3 newPosition = Vector3.Lerp(_startPosition, _targetPosition, _jumpProgress);
-        // ѕараболическа€ крива€ дл€ высоты
         newPosition.y += 4 * _maxJumpHeight * _jumpProgress * (1 - _jumpProgress);
-
         Vector3 moveDelta = newPosition - transform.position;
         _controller.Move(moveDelta);
     }
@@ -81,6 +92,20 @@ public class FrogMovementController : MonoBehaviour
         _startPosition = _targetPosition;
     }
 
+    private void StartSwim() {
+        Vector3 localPos = _splineContainer.transform.InverseTransformPoint(transform.position);
+        SplineUtility.GetNearestPoint(_spline, localPos, out float3 nearestPoint, out float nearestT);
+        _splineOffset = transform.position - _splineContainer.transform.TransformPoint(nearestPoint);
+        _currentT = nearestT;
+    }
+
+    private void SwimUpdate()
+    {
+        _currentT = Mathf.Clamp01(_currentT + _swimSpeed * Time.deltaTime / _spline.GetLength());
+        float3 pointOnSpline = SplineUtility.EvaluatePosition(_spline, _currentT);
+        transform.position = _splineContainer.transform.TransformPoint(pointOnSpline) + _splineOffset;
+    }
+
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (hit.collider.CompareTag("Platform"))
@@ -88,7 +113,12 @@ public class FrogMovementController : MonoBehaviour
             _currentPlatform = hit.collider.gameObject;
             _startPosition = _currentPlatform.transform.position;
             _inPlatform = true;
-            //_frogInputController.canJump = true;
+            _isSwimming = false;
+        }
+        else if (hit.collider.CompareTag("FloorCollider")) {
+            _isSwimming = true;
+            _inPlatform = false;
+            StartSwim();
         }
 
     }
