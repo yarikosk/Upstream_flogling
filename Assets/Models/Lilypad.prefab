@@ -27,8 +27,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4046328822152510467}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.12186929, z: 0, w: -0.9925462}
-  m_LocalPosition: {x: 156.34059, y: 9.400003, z: 3.1983948}
+  m_LocalRotation: {x: 0, y: 0.76040596, z: 0, w: 0.64944804}
+  m_LocalPosition: {x: 164.91745, y: 9.400002, z: 202.78618}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineAnimate
   m_Target: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_LoopMode: 0
   m_Method: 1
   m_Duration: 29.802927
@@ -57,7 +57,7 @@ MonoBehaviour:
   m_AlignmentMode: 0
   m_ObjectForwardAxis: 2
   m_ObjectUpAxis: 1
-  m_StartOffset: 0
+  m_StartOffset: 0.67040676
 --- !u!114 &6880648391808143033
 MonoBehaviour:
   m_ObjectHideFlags: 0

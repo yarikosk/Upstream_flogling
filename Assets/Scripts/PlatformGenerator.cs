@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlatformGenerator : MonoBehaviour
 {
@@ -11,12 +13,14 @@ public class PlatformGenerator : MonoBehaviour
     public float maxSpawnTime;
     public float minSpawnTime;
     private float spawnTime;
+    public GameObject target;
+    public float spawnRadius;
 
     void Start()
     {
-        spawnTime = Random.Range(minSpawnTime, maxSpawnTime);
+        if (target == null) { target = GameObject.FindGameObjectWithTag("Player"); }
+        spawnTime = UnityEngine.Random.Range(minSpawnTime, maxSpawnTime);
         splines = GameObject.FindGameObjectsWithTag("RiverPath");
-        splineAnimate = platform.GetComponent<SplineAnimate>();
     }
     // Update is called once per frame
     void Update()
@@ -24,13 +28,19 @@ public class PlatformGenerator : MonoBehaviour
         timer += Time.deltaTime;
         if (timer >= spawnTime)
         {
-            int rand = Random.Range(0, splines.Length);
-            
-            spawnTime = Random.Range(minSpawnTime, maxSpawnTime);
+            GameObject platf = Instantiate(platform);
+            splineAnimate = platf.GetComponent<SplineAnimate>();
+            int rand = UnityEngine.Random.Range(0, splines.Length);
+            spawnTime = UnityEngine.Random.Range(minSpawnTime, maxSpawnTime);
             splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
+            var spline = splines[rand].gameObject.GetComponent<SplineContainer>().Spline;
             timer = 0;
-            platform.gameObject.transform.rotation = Quaternion.Euler(0, Random.Range(0,360), 0);
-            Instantiate(platform);
+            Vector3 targetLocalPos = splines[rand].GetComponent<SplineContainer>().transform.InverseTransformPoint(target.transform.position);
+            SplineUtility.GetNearestPoint(spline, targetLocalPos, out float3 nearestPointOnSpline, out float nearestT);
+            float offsetT = spawnRadius / spline.GetLength();
+            splineAnimate.StartOffset = nearestT - offsetT;
+            platf.gameObject.transform.rotation = Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0);
+            splineAnimate.Play();
         }
         
         
