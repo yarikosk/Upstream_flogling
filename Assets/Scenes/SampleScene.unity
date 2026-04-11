@@ -376,9 +376,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20858283a4cf20645af6a7683609c0f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
-  camSpline: {fileID: 0}
-  target: {fileID: 0}
-  mainCamera: {fileID: 0}
+  _camSpline: {fileID: 2081417998}
+  _target: {fileID: 724216179}
+  _followDistance: 30
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -712,6 +712,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &724216179 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7969369344061555574, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
+  m_PrefabInstance: {fileID: 5589885128999439004}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &823539005
 GameObject:
   m_ObjectHideFlags: 0

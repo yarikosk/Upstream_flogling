@@ -1,29 +1,43 @@
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
+using UnityEngine.UIElements;
 
 public class CameraMovement : MonoBehaviour
 {
-    public SplineContainer camSpline;
-    public GameObject target;
-    public Camera mainCamera;
+    [SerializeField] private SplineContainer _camSpline;
+    [SerializeField] private GameObject _target;
+    [SerializeField] private float _followDistance = 3f;
+
+    private float _currentT;
+
     
     void Start()
     {
-        if (camSpline == null) { camSpline = GameObject.FindGameObjectWithTag("CameraPath").GetComponent<SplineContainer>(); }
-        if (target == null) { target = GameObject.FindGameObjectWithTag("Player"); }
-        if (mainCamera == null) { mainCamera = FindFirstObjectByType<Camera>(); }
-        
+        if (_camSpline == null) { _camSpline = GameObject.FindGameObjectWithTag("CameraPath").GetComponent<SplineContainer>(); }
+        if (_target == null) { _target = GameObject.FindGameObjectWithTag("Player"); }
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
-        var spline = camSpline.Spline;
-        SplineUtility.GetNearestPoint(spline, target.transform.position,out float3 nearest,out float nearestT);
-        nearest = (Vector3)nearest;
-        float offset = Vector3.Distance(target.transform.position, mainCamera.transform.position);
+        var spline = _camSpline.Spline;
+        Vector3 targetLocalPos = _camSpline.transform.InverseTransformPoint(_target.transform.position);
+        SplineUtility.GetNearestPoint(spline, targetLocalPos, out float3 nearestPointOnSpline, out float nearestT);
+        _currentT = Mathf.Clamp01(nearestT + _followDistance / spline.GetLength());
 
-        //Vector3 cameraPosition = GetPointAtDistanceFromT(spline,nearestT,-_targetDistance);
+        float3 localPoint = SplineUtility.EvaluatePosition(spline, _currentT);
+        transform.position = _camSpline.transform.TransformPoint(localPoint);
+       
+        Vector3 direction = _camSpline.transform.TransformPoint(nearestPointOnSpline) - transform.position;
+        direction.y = 0;
+        if (direction != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Euler(
+                transform.rotation.eulerAngles.x,
+                targetRotation.eulerAngles.y,
+                transform.rotation.eulerAngles.z
+            );
+        }
     }
 }
