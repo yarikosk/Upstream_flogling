@@ -27,7 +27,13 @@ public class FrogMovementController : MonoBehaviour
     private bool _isJumping;
     private bool _isSwimming;
      private bool _inPlatform;
+     private bool _returnToStart = false;
 
+    [Header("Layers")]
+    [SerializeField] private LayerMask _platformLayer;
+    [SerializeField] private LayerMask _waterLayer;
+
+    [SerializeField] private Transform _startPoint;
 
     void Awake()
     {
@@ -59,7 +65,8 @@ public class FrogMovementController : MonoBehaviour
         _startPosition = transform.position;
         _targetPosition = transform.position + inputVector;
         _jumpProgress = 0;
-        transform.rotation = Quaternion.LookRotation(inputVector);
+        Quaternion seeRotation = Quaternion.LookRotation(inputVector);
+        transform.eulerAngles = new Vector3(0, seeRotation.eulerAngles.y, 0);
     }
 
     private void JumpUpdate() {
@@ -71,6 +78,7 @@ public class FrogMovementController : MonoBehaviour
             if (_inPlatform)
             {
                 _isJumping = false;
+                _returnToStart = false;
                 _frogInputController.canJump = true;
             }
             else if (_isSwimming) {
@@ -93,6 +101,8 @@ public class FrogMovementController : MonoBehaviour
     }
 
     private void StartSwim() {
+        _isSwimming = true;
+        _inPlatform = false;
         Vector3 localPos = _splineContainer.transform.InverseTransformPoint(transform.position);
         SplineUtility.GetNearestPoint(_spline, localPos, out float3 nearestPoint, out float nearestT);
         _splineOffset = transform.position - _splineContainer.transform.TransformPoint(nearestPoint);
@@ -108,18 +118,26 @@ public class FrogMovementController : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (hit.collider.CompareTag("Platform"))
+       if (((1 << hit.collider.gameObject.layer) & _platformLayer.value) != 0)
         {
             _currentPlatform = hit.collider.gameObject;
             _startPosition = _currentPlatform.transform.position;
             _inPlatform = true;
             _isSwimming = false;
         }
-        else if (hit.collider.CompareTag("FloorCollider")) {
-            _isSwimming = true;
-            _inPlatform = false;
+        else if (((1 << hit.collider.gameObject.layer) & _waterLayer.value) != 0) {
             StartSwim();
         }
 
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("Trigger");
+        if (other.CompareTag("Start") && !_returnToStart) {
+            _returnToStart = true;
+            _isSwimming = false;
+            StartJump(_startPoint.position - transform.position);
+        }
     }
 }
