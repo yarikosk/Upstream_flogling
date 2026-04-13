@@ -90,4 +90,8 @@ public class FrogInputController : MonoBehaviour
         linearPoint.y += height * 4 * t * (1 - t);
         return linearPoint;
     }
+
+    public void JumpToPoint(Vector3 point) {
+        OnJumpInput?.Invoke(point - transform.position);
+    }
 }

@@ -26,14 +26,11 @@ public class FrogMovementController : MonoBehaviour
 
     private bool _isJumping;
     private bool _isSwimming;
-     private bool _inPlatform;
-     private bool _returnToStart = false;
+    private bool _inPlatform;
 
     [Header("Layers")]
     [SerializeField] private LayerMask _platformLayer;
     [SerializeField] private LayerMask _waterLayer;
-
-    [SerializeField] private Transform _startPoint;
 
     void Awake()
     {
@@ -61,6 +58,7 @@ public class FrogMovementController : MonoBehaviour
     private void StartJump(Vector3 inputVector) {
         _isJumping = true;
         _inPlatform = false;
+        _isSwimming = false;
         _currentPlatform = null;
         _startPosition = transform.position;
         _targetPosition = transform.position + inputVector;
@@ -78,7 +76,6 @@ public class FrogMovementController : MonoBehaviour
             if (_inPlatform)
             {
                 _isJumping = false;
-                _returnToStart = false;
                 _frogInputController.canJump = true;
             }
             else if (_isSwimming) {
@@ -129,15 +126,5 @@ public class FrogMovementController : MonoBehaviour
             StartSwim();
         }
 
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        Debug.Log("Trigger");
-        if (other.CompareTag("Start") && !_returnToStart) {
-            _returnToStart = true;
-            _isSwimming = false;
-            StartJump(_startPoint.position - transform.position);
-        }
     }
 }
