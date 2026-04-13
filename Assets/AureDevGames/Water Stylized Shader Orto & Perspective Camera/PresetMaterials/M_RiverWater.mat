@@ -27,7 +27,6 @@ Material:
   m_ValidKeywords:
   - _PERSPECTIVE
   - _REFLECTIONS
-  - _WORLD_SPACE_UV
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -108,7 +107,7 @@ Material:
     - _IntersectionFoamTiling: 0.73
     - _LightingHardness: 0.39
     - _LightingSmoothness: 12.34
-    - _NormalScale: 0.37
+    - _NormalScale: 10
     - _NormalSpeed: 0.16
     - _NormalStrength: 1.71
     - _OrthographicCamSize: 0
@@ -129,9 +128,9 @@ Material:
     - _SurfaceFoamDirection: 0.75
     - _SurfaceFoamDistorsion: 0.38
     - _SurfaceFoamSpeed: 0.6
-    - _SurfaceFoamTiling: 0.41
+    - _SurfaceFoamTiling: 100
     - _TileSize: 200
-    - _WORLD_SPACE_UV: 1
+    - _WORLD_SPACE_UV: 0
     - _WaterAlpha: 1
     - _WaterMetallic: 0.42
     - _WaterSmoothness: 0.29
@@ -142,7 +141,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0, g: 0.1989687, b: 1.110646, a: 1}
     - _CaveColor: {r: 0, g: 0.0014197151, b: 0.4716981, a: 0}
-    - _CaveOffset: {r: -0.45, g: 0, b: 0, a: 0}
+    - _CaveOffset: {r: 0, g: 0, b: 0, a: 0}
     - _CaveScale: {r: 0.01, g: 0.01, b: 0, a: 0}
     - _CaveSecondaryColor: {r: 0, g: 0, b: 0, a: 0}
     - _DeepColor: {r: 0, g: 0, b: 0, a: 0.40392157}
