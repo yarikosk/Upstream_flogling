@@ -7,6 +7,7 @@ using static UnityEngine.GraphicsBuffer;
 public class PlatformGenerator : MonoBehaviour
 {
     public GameObject[] splines;
+    public GameObject[] prefabs;
     public GameObject platformPrefab;
     private SplineAnimate splineAnimate;
 
@@ -37,6 +38,11 @@ public class PlatformGenerator : MonoBehaviour
             timer += Time.deltaTime;
             if (timer >= spawnTime)
             {
+                int prefChance = UnityEngine.Random.Range(0, 100);
+                if (prefChance <= 20) { platformPrefab = prefabs[0]; }
+                else if ( prefChance > 20 && prefChance <= 60 ) { platformPrefab = prefabs[1]; }
+                else if (prefChance > 60) { platformPrefab = prefabs[2]; }
+
                 Vector3 offs = new Vector3(0f, -20f, 0f);
                 GameObject platf = Instantiate(platformPrefab, offs, Quaternion.identity);
 
