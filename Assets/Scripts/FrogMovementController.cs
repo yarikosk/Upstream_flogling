@@ -32,12 +32,14 @@ public class FrogMovementController : MonoBehaviour
     [SerializeField] private LayerMask _platformLayer;
     [SerializeField] private LayerMask _waterLayer;
 
+    private Animator _animator;
     void Awake()
     {
         _controller = GetComponent<CharacterController>();
         _frogInputController = GetComponent<FrogInputController>();
         _frogInputController.OnJumpInput += StartJump;
         _spline = _splineContainer.Spline;
+        _animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -65,6 +67,7 @@ public class FrogMovementController : MonoBehaviour
         _jumpProgress = 0;
         Quaternion seeRotation = Quaternion.LookRotation(inputVector);
         transform.eulerAngles = new Vector3(0, seeRotation.eulerAngles.y, 0);
+        _animator.SetTrigger("Jump");
     }
 
     private void JumpUpdate() {
