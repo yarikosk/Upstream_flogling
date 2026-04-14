@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8827132877791713539}
   - component: {fileID: 1063843949718904464}
-  - component: {fileID: 6880648391808143033}
   - component: {fileID: 6659575346355236722}
   m_Layer: 6
   m_Name: Lilypad
@@ -58,18 +57,6 @@ MonoBehaviour:
   m_ObjectForwardAxis: 2
   m_ObjectUpAxis: 1
   m_StartOffset: 0.67040676
---- !u!114 &6880648391808143033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4046328822152510467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbe501ace959d2048a36caad8b8c81ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOnEnd
 --- !u!65 &6659575346355236722
 BoxCollider:
   m_ObjectHideFlags: 0

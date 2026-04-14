@@ -149,11 +149,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformGenerator
   splines: []
-  platform: {fileID: 4046328822152510467, guid: e987bc1daa49ed74dbe32e287a240410, type: 3}
+  platformPrefab: {fileID: 4046328822152510467, guid: e987bc1daa49ed74dbe32e287a240410, type: 3}
   maxSpawnTime: 1
   minSpawnTime: 2
-  target: {fileID: 0}
+  target: {fileID: 724216179}
   spawnRadius: 180
+  removeRadius: 300
 --- !u!4 &6373754
 Transform:
   m_ObjectHideFlags: 0
