@@ -65,6 +65,6 @@ public class PlatformGenerator : MonoBehaviour
             _platforms.RemoveAt(0);
         }
 
-        Debug.Log(_platforms.Count);
+        //Debug.Log(_platforms.Count);
     }
 }

@@ -76,10 +76,15 @@ public class FrogInputController : MonoBehaviour
     }
 
     private void ShowVectorJump(Vector3 jumpVector) {
+        Vector3 start = transform.position;
+        Vector3 end = transform.position - jumpVector;
+        Vector3 landingPoint = FindLandingPoint(end);
+
         _jumpArrow.positionCount = _positionsCount;
-        for (int i=0; i<_positionsCount; i++)
+        for (int i = 0; i < _positionsCount; i++)
         {
-            Vector3 point = CalculateParabolicPoint(transform.position, transform.position-jumpVector, _jumpArrowHeight, i / (float)_positionsCount);
+            float t = i / (float)(_positionsCount);
+            Vector3 point = CalculateParabolicPoint(start, landingPoint, _jumpArrowHeight, t);
             _jumpArrow.SetPosition(i, point);
         }
     }
@@ -89,6 +94,17 @@ public class FrogInputController : MonoBehaviour
         Vector3 linearPoint = Vector3.Lerp(start, end, t);
         linearPoint.y += height * 4 * t * (1 - t);
         return linearPoint;
+    }
+
+    private Vector3 FindLandingPoint(Vector3 targetPoint)
+    {
+        RaycastHit hit;
+        Vector3 rayStart = targetPoint + Vector3.up * 10f;
+        if (Physics.Raycast(rayStart, Vector3.down, out hit))
+        {
+            return hit.point;
+        }
+        return targetPoint;
     }
 
     public void JumpToPoint(Vector3 point) {
