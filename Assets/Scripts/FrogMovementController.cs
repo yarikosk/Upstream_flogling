@@ -28,6 +28,24 @@ public class FrogMovementController : MonoBehaviour
     private bool _isSwimming;
     private bool _inPlatform;
 
+    public bool IsJumping
+    {
+        get => _isJumping;
+        private set => _isJumping = value; 
+    }
+
+    public bool IsSwimming
+    {
+        get => _isSwimming;
+        private set => _isSwimming = value;
+    }
+
+    public bool InPlatform
+    {
+        get => _inPlatform;
+        private set => _inPlatform = value;
+    }
+
     [Header("Layers")]
     [SerializeField] private LayerMask _platformLayer;
     [SerializeField] private LayerMask _waterLayer;
