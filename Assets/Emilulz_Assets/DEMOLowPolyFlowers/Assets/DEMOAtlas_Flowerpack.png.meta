@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: db186dc30a6124440acde155f2fb1f0d
+guid: 73fc3b6b4f238f345b683df571dc61d6
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -115,3 +115,10 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 325074
+  packageName: 'DEMO: Low Poly Flower Pack'
+  packageVersion: 1.0
+  assetPath: Assets/Emilulz_Assets/DEMOLowPolyFlowers/Assets/DEMOAtlas_Flowerpack.png
+  uploadId: 770978
