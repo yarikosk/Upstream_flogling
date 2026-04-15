@@ -159,6 +159,7 @@ MonoBehaviour:
   target: {fileID: 724216179}
   spawnRadius: 180
   removeRadius: 300
+  distanceBetween: 10
 --- !u!4 &6373754
 Transform:
   m_ObjectHideFlags: 0
@@ -13720,7 +13721,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 803859749690209308, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
       propertyPath: _jumpMaxRadius
-      value: 35
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 803859749690209308, guid: ad9dac55a86c61a4ea5eb13478468797, type: 3}
       propertyPath: _jumpMinRadius

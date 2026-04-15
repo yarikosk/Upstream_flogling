@@ -20,11 +20,12 @@ public class PlatformGenerator : MonoBehaviour
     public GameObject target;
     public float spawnRadius;
     public float removeRadius;
+    public float distanceBetween;
 
 
     private List<GameObject> _platforms = new List<GameObject>();
     private GameObject _platf;
-    private float _minSplineT = 0f;
+ 
 
     void Start()
     {
@@ -35,47 +36,48 @@ public class PlatformGenerator : MonoBehaviour
 
     void LateUpdate()
     {
-        UpdateMinSplineT();
-
         //Спавн
-        if (_platforms.Count == 0 || _minSplineT > GetSpawnTThreshold() || timer>0)
+
+        if (_platf == null)
         {
-            if (timer == 0) {
-                int prefChance = UnityEngine.Random.Range(0, 100);
-                if (prefChance <= 20) { platformPrefab = prefabs[0]; }
-                else if (prefChance > 20 && prefChance <= 60) { platformPrefab = prefabs[1]; }
-                else if (prefChance > 60) { platformPrefab = prefabs[2]; }
+            int prefChance = UnityEngine.Random.Range(0, 100);
+            if (prefChance <= 20) { platformPrefab = prefabs[0]; }
+            else if (prefChance > 20 && prefChance <= 60) { platformPrefab = prefabs[1]; }
+            else if (prefChance > 60) { platformPrefab = prefabs[2]; }
 
-                Vector3 offs = new Vector3(0f, -20f, 0f);
-                _platf = Instantiate(platformPrefab, offs, Quaternion.identity);
-                _platf.SetActive(false);
+            Vector3 offs = new Vector3(0f, -20f, 0f);
+            _platf = Instantiate(platformPrefab, offs, Quaternion.identity);
+            _platf.SetActive(false);
 
-                splineAnimate = _platf.GetComponent<SplineAnimate>();
-                int rand = UnityEngine.Random.Range(0, splines.Length);
-                splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
-                var spline = splines[rand].gameObject.GetComponent<SplineContainer>().Spline;
+            splineAnimate = _platf.GetComponent<SplineAnimate>();
+            int rand = UnityEngine.Random.Range(0, splines.Length);
+            splineAnimate.Container = splines[rand].GetComponent<SplineContainer>();
+            var spline = splines[rand].gameObject.GetComponent<SplineContainer>().Spline;
 
-                Vector3 targetLocalPos = splines[rand].GetComponent<SplineContainer>().transform.InverseTransformPoint(target.transform.position);
-                SplineUtility.GetNearestPoint(spline, targetLocalPos, out float3 nearestPointOnSpline, out float nearestT);
-                float offsetT = spawnRadius / spline.GetLength();
-                float spawnT = nearestT - offsetT;
-                splineAnimate.StartOffset = spawnT;
+            Vector3 targetLocalPos = splines[rand].GetComponent<SplineContainer>().transform.InverseTransformPoint(target.transform.position);
+            SplineUtility.GetNearestPoint(spline, targetLocalPos, out float3 nearestPointOnSpline, out float nearestT);
+            float offsetT = spawnRadius / spline.GetLength();
+            float spawnT = nearestT - offsetT;
+            splineAnimate.StartOffset = spawnT;
 
-                float3 pointOnSpline = SplineUtility.EvaluatePosition(spline, Mathf.Clamp01(spawnT));
-                _platf.transform.position = splines[rand].GetComponent<SplineContainer>().transform.TransformPoint(pointOnSpline);
-                _platf.transform.rotation = Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0);
-
-                _platforms.Add(_platf);
-            }
+            float3 pointOnSpline = SplineUtility.EvaluatePosition(spline, Mathf.Clamp01(spawnT));
+            _platf.transform.position = splines[rand].GetComponent<SplineContainer>().transform.TransformPoint(pointOnSpline);
+            _platf.transform.rotation = Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0);
+            splineAnimate.Pause();
+        }
+        if (_platf != null && CheckDistance(_platf.transform.position))
+        {
             timer += Time.deltaTime;
             if (timer >= spawnTime)
             {
+                _platforms.Add(_platf);
                 _platf.SetActive(true);
                 splineAnimate = _platf.GetComponent<SplineAnimate>();
                 splineAnimate.Play();
 
                 spawnTime = UnityEngine.Random.Range(minSpawnTime, maxSpawnTime);
                 timer = 0;
+                _platf = null;
             }
         }
 
@@ -100,45 +102,15 @@ public class PlatformGenerator : MonoBehaviour
             }
         }
 
-        //Debug.Log(_platforms.Count);
-
     }
 
-    private void UpdateMinSplineT()
-    {
-        _minSplineT = 1f;
-        foreach (GameObject platform in _platforms)
-        {
-            if (platform != null)
-            {
-                SplineAnimate anim = platform.GetComponent<SplineAnimate>();
-                if (anim != null)
-                {
-                    float currentT = anim.NormalizedTime + anim.StartOffset;
-                    if (currentT < _minSplineT)
-                    {
-                        _minSplineT = currentT;
-                    }
-                }
+    private bool CheckDistance(Vector3 newPos) {
+        foreach (var plat in _platforms) {
+            if ((plat.transform.position - newPos).magnitude <= distanceBetween) {
+                return false;
             }
         }
-
+        return true;
     }
-
-    private float GetSpawnTThreshold()
-    {
-        SplineContainer splineContainer = splines[0].GetComponent<SplineContainer>();
-        Spline spline = splineContainer.Spline;
-        float splineLength = spline.GetLength();
-
-        Vector3 targetLocalPos = splineContainer.transform.InverseTransformPoint(target.transform.position);
-        SplineUtility.GetNearestPoint(spline, targetLocalPos, out float3 nearestPointOnSpline, out float playerT);
-
-        float offsetT = spawnRadius / splineLength;
-        float spawnTThreshold = Mathf.Clamp01(playerT - offsetT);
-
-        return spawnTThreshold;
-    }
-
 }
 
