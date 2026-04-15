@@ -32,10 +32,17 @@ public class FriendMessageController : MonoBehaviour
     };
 
     [SerializeField] private GameObject _endCollider;
+
     private bool _end = false;
     private bool _start = true;
     private bool _startSupport = false;
     private bool _isInTrigger = false;
+
+    public bool End
+    {
+        get => _end;
+        set => _end = value;
+    }
 
 
     private void Start()
