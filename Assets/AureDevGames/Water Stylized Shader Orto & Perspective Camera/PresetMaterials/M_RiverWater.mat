@@ -127,7 +127,7 @@ Material:
     - _Steps: 50
     - _SurfaceFoamDirection: 0.75
     - _SurfaceFoamDistorsion: 0.38
-    - _SurfaceFoamSpeed: 0.6
+    - _SurfaceFoamSpeed: 0.25
     - _SurfaceFoamTiling: 100
     - _TileSize: 200
     - _WORLD_SPACE_UV: 0
