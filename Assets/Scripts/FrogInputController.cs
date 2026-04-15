@@ -12,6 +12,7 @@ public class FrogInputController : MonoBehaviour
 
     [SerializeField] private float _jumpMaxRadius = 10f;
     [SerializeField] private float _jumpMinRadius = 1f;
+    [SerializeField] private float _pullCoeff = 2f;
 
     private Vector3 _jumpVector;
     private bool _isPulling = false;
@@ -64,7 +65,7 @@ public class FrogInputController : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Plane groundPlane = new Plane(Vector3.up, transform.position);
         if (groundPlane.Raycast(ray, out float enter)) {
-            Vector3 jumpVector = (ray.GetPoint(enter) - transform.position);
+            Vector3 jumpVector = (ray.GetPoint(enter) - transform.position) * _pullCoeff;
             jumpVector += (jumpVector.normalized * _jumpMinRadius);
             if (jumpVector.magnitude > _jumpMaxRadius)
             {
