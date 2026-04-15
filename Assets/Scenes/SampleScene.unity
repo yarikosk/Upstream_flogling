@@ -154,8 +154,8 @@ MonoBehaviour:
   - {fileID: 8413060644302294255, guid: 31a0e270de8c79c4b88fe766d7450529, type: 3}
   - {fileID: 1104212493757671749, guid: 78430a35c5d73f8418ca0e5d79365028, type: 3}
   platformPrefab: {fileID: 4046328822152510467, guid: e987bc1daa49ed74dbe32e287a240410, type: 3}
-  maxSpawnTime: 1
-  minSpawnTime: 2
+  maxSpawnTime: 2
+  minSpawnTime: 1.5
   target: {fileID: 724216179}
   spawnRadius: 180
   removeRadius: 300
