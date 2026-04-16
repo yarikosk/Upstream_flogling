@@ -136,7 +136,7 @@ public class FrogMovementController : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-       if (((1 << hit.collider.gameObject.layer) & _platformLayer.value) != 0)
+       if (((1 << hit.collider.gameObject.layer) & _platformLayer.value) != 0 && !_inPlatform)
         {
             _currentPlatform = hit.collider.gameObject;
             _startPosition = _currentPlatform.transform.position;
