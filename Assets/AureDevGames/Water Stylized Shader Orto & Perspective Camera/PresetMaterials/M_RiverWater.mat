@@ -98,17 +98,17 @@ Material:
     - _GradientRefractionScale: 10
     - _HorizonDistance: 18
     - _IntersectionFoamBlend: 1.09
-    - _IntersectionFoamCutoff: 2.4
-    - _IntersectionFoamDepth: 0.84
-    - _IntersectionFoamDirection: 0.65
-    - _IntersectionFoamFade: 1.48
+    - _IntersectionFoamCutoff: 2.16
+    - _IntersectionFoamDepth: 0.28
+    - _IntersectionFoamDirection: 0.45
+    - _IntersectionFoamFade: 0.4
     - _IntersectionFoamSpeed: 0.15
-    - _IntersectionFoamTiling: 0.73
+    - _IntersectionFoamTiling: 0.27
     - _LightingHardness: 0.39
     - _LightingSmoothness: 12.34
     - _NormalScale: 0
     - _NormalSpeed: 0.16
-    - _NormalStrength: 9.57
+    - _NormalStrength: 1.71
     - _OrthographicCamSize: 0
     - _PERSPECTIVE: 1
     - _PosterizeSteps: 0
