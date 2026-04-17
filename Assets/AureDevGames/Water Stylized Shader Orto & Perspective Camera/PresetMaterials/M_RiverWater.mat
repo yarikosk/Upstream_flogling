@@ -21,17 +21,16 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_RiverWater
-  m_Shader: {fileID: -6465566751694194690, guid: 8eef88ae773ef5f4dbe4da56da89303b, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: d17a14960bf347545ad50aa79b9012e6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _PERSPECTIVE
-  - _REFLECTIONS
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
+  m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -115,7 +114,7 @@ Material:
     - _PosterizeSteps: 0
     - _QueueControl: 1
     - _QueueOffset: -49
-    - _REFLECTIONS: 1
+    - _REFLECTIONS: 0
     - _ReflectionBlend: 0.67
     - _ReflectionDistortion: 0.38
     - _RefractionScale: 10
